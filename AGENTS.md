@@ -1,6 +1,6 @@
 # AGENTS.md
 
-A public Claude Code marketplace: four plugins made of instruction files. There is no application to
+A public Claude Code marketplace: three plugins made of instruction files. There is no application to
 build; what can break is that a plugin stops loading or a skill points at a file that is not there.
 
 ## Check a change
