@@ -6,11 +6,11 @@ Misura nel browser vero, non deducendo dal sorgente: layout thrash, long task e 
 
 | Cosa | Come |
 |---|---|
-| Trace runtime, long task, render | script Playwright via Bash con tracing CDP (`page.context().newCDPSession` / `page.tracing`), poi leggi il trace JSON |
+| Trace runtime, long task, render | script Playwright su Chromium via Bash: `browser.startTracing(page, { path: 'trace.json' })` e `browser.stopTracing()`, poi leggi il trace JSON. `context.tracing` è un'altra cosa: produce lo zip del Trace Viewer |
 | Rete, peso e cache degli asset | le richieste raccolte dallo script Playwright, o un MCP browser se ne hai uno collegato |
 | Core Web Vitals, punteggi | `npx lighthouse <url> --output json` — utile come indice, non come diagnosi |
 | Peso del bundle | l'output del build di produzione (molti bundler stampano il peso per route) o `du -h` sulla directory di output; confronta **gzip**, non il raw |
-| Memoria | heap snapshot via CDP dallo script Playwright, e la stessa pagina lasciata aperta qualche minuto per vedere se cresce |
+| Memoria | heap snapshot via CDP dallo script Playwright (`page.context().newCDPSession(page)`), e la stessa pagina lasciata aperta qualche minuto per vedere se cresce |
 | Regressioni | se il progetto ha già test di performance, guardali prima di scriverne di nuovi |
 
 Se il progetto ha già un report di performance in repo, leggilo prima di rifare il lavoro da capo.

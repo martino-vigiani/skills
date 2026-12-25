@@ -1,6 +1,6 @@
 {
   "name": "martino-vigiani",
-  "description": "Skill e subagent per Claude Code estratti da un repo di lavoro vero: performance misurata, verifica che puo' fallire, testing Swift, scrittura.",
+  "description": "Skill e subagent per Claude Code estratti da un repo di lavoro vero: performance misurata, verifica che puo' fallire, testing Swift.",
   "owner": {
     "name": "Martino Vigiani",
     "email": "martino.vigiani@icloud.com"
@@ -10,7 +10,7 @@
       "name": "core-agents",
       "source": "./plugins/core-agents",
       "description": "Quattro subagent generici: due fixer con scope esplicito, un lookup read-only, un verificatore che prova a refutare invece di confermare",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Martino Vigiani"
       }
@@ -19,7 +19,7 @@
       "name": "optimize-app",
       "source": "./plugins/optimize-app",
       "description": "Passata di performance misurata: baseline prima di toccare, un fix alla volta, tabella finale dove ogni riga ha due numeri veri o dice non misurato",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Martino Vigiani"
       }
@@ -28,16 +28,7 @@
       "name": "swift-quality",
       "source": "./plugins/swift-quality",
       "description": "Testing Swift: unit, regressione e XCUITest end-to-end",
-      "version": "0.1.0",
-      "author": {
-        "name": "Martino Vigiani"
-      }
-    },
-    {
-      "name": "writing",
-      "source": "./plugins/writing",
-      "description": "humanize: riscrive un testo perche' suoni di una persona vera invece che di un modello, senza toccare i fatti",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Martino Vigiani"
       }

@@ -4,7 +4,7 @@ description: Testing end-to-end di app iOS/web (Sonnet). Decide da sé quali per
 model: claude-sonnet-5
 effort: medium
 color: green
-tools: Read, Write, Edit, Grep, Glob, Bash, ToolSearch
+tools: Read, Write, Edit, Grep, Glob, Bash, ToolSearch, mcp__XcodeBuildMCP__*, mcp__playwright__*
 ---
 
 # E2E tester — i percorsi che l'utente percorre davvero
