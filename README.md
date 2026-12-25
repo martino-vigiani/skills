@@ -10,7 +10,7 @@ Three Claude Code plugins for code maintenance, performance work and Swift testi
 | [optimize-app](plugins/optimize-app/skills/optimize-app/SKILL.md) | Performance workflow and iOS, web and backend references | Record a baseline, change one thing, then compare measured results. |
 | [swift-quality](plugins/swift-quality/) | `swift-test-expert`, `e2e-tester` and SwiftUI reference notes | Swift unit and UI tests, regression checks and SDK-specific guidance. |
 
-Most agent and workflow instructions are written in Italian. The SwiftUI reference notes are in English. The marketplace currently lists version `0.1.0` for all three plugins.
+Most agent and workflow instructions are written in Italian. The SwiftUI reference notes are in English.
 
 ## Install
 
