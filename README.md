@@ -28,7 +28,7 @@ The plugins have no dependencies on each other. Their workflows still need the t
 ## How the workflows behave
 
 - The fixers require an explicit list of files they may edit. They leave changes uncommitted and report what was verified.
-- The verifier tries to disprove a claim using the actual source and returns `CONFIRMED`, `REFUTED` or `PARTIAL` with file references.
+- The verifier tries to disprove a claim using the actual source and returns `CONFERMATO` (confirmed), `REFUTATO` (refuted) or `PARZIALE` (partial) with file references.
 - The performance workflow records its baseline before editing. Results must contain comparable measurements or say that they were not measured.
 - The Swift test agents distinguish a code bug from a broken test. They check that tests executed and use controlled mutations to check whether new tests can detect a regression.
 
