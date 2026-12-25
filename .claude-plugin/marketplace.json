@@ -3,7 +3,7 @@
   "description": "Skill e subagent per Claude Code estratti da un repo di lavoro vero: performance misurata, verifica che puo' fallire, testing Swift.",
   "owner": {
     "name": "Martino Vigiani",
-    "email": "martino@subralabs.com"
+    "email": "martino.vigiani@icloud.com"
   },
   "plugins": [
     {
@@ -27,8 +27,8 @@
     {
       "name": "swift-quality",
       "source": "./plugins/swift-quality",
-      "description": "Testing Swift e reference SwiftUI: unit, regressione, XCUITest end-to-end, e le API nuove di iOS 27",
-      "version": "0.1.1",
+      "description": "Testing Swift: unit, regressione e XCUITest end-to-end",
+      "version": "0.2.0",
       "author": {
         "name": "Martino Vigiani"
       }
