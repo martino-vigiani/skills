@@ -1,6 +1,6 @@
 ---
 name: optimize-app
-description: Passata di ottimizzazione performance completa su un'app o un sito — CPU, memoria, GPU, tempi di avvio, peso dei bundle, query, immagini. Misura prima di toccare, poi lavora a giri successivi finché i numeri smettono di scendere, e chiude con una tabella prima/dopo con le percentuali vere. Usa questa skill ogni volta che l'utente vuole ottimizzare, alleggerire, velocizzare o rendere più fluida un'app, un sito o un servizio — anche se dice solo "l'app è lenta", "consuma troppa RAM", "l'avvio ci mette una vita", "il pannello ci mette tre secondi a caricare", "ottimizza questo progetto", "fai una passata di performance", "riduci il consumo CPU", "il sito è pesante", "questa pagina scatta". Vale per iOS/SwiftUI, PWA e siti JS, backend PHP e servizi Node. Parte da sola: chiede solo quale progetto, e solo se non è deducibile dal contesto.
+description: 'Passata di ottimizzazione performance completa su un''app o un sito — CPU, memoria, GPU, tempi di avvio, peso dei bundle, query, immagini. Misura prima di toccare, poi lavora a giri successivi finché i numeri smettono di scendere, e chiude con una tabella prima/dopo con le percentuali vere. Usa questa skill ogni volta che l''utente vuole ottimizzare, alleggerire, velocizzare o rendere più fluida un''app, un sito o un servizio — anche se dice solo "l''app è lenta", "consuma troppa RAM", "l''avvio ci mette una vita", "il pannello ci mette tre secondi a caricare", "ottimizza questo progetto", "fai una passata di performance", "riduci il consumo CPU", "il sito è pesante", "questa pagina scatta". Vale per iOS/SwiftUI, PWA e siti JS, backend PHP e servizi Node. Parte da sola: chiede solo quale progetto, e solo se non è deducibile dal contesto.'
 ---
 
 # optimize-app
@@ -33,7 +33,7 @@ Se il progetto ha bisogno di file non tracciati per buildare (chiavi, `.env`, se
 
 ## Step 1 — baseline
 
-Misura lo stato attuale e **scrivilo su disco**, in `.perf/<slug>/baseline.md` dentro la directory del progetto su cui lavori. Su disco e non in memoria, perché ti servirà fra molti giri e il tuo contesto nel frattempo verrà riassunto. Assicurati che `.perf/` non finisca nel repo: aggiungila a `.git/info/exclude` (vale solo per questo checkout e non sporca il `.gitignore` tracciato). In testa al file annota **commit hash, macchina e device usati**: due misure sono confrontabili solo se sai su che codice e su che ferro sono state prese.
+Misura lo stato attuale e **scrivilo su disco**, in `.perf/<slug>/baseline.md` dentro la directory del progetto su cui lavori. Su disco e non in memoria, perché ti servirà fra molti giri e il tuo contesto nel frattempo verrà riassunto. Assicurati che `.perf/` non finisca nel repo: aggiungila al file indicato da `git rev-parse --git-path info/exclude` (in un worktree `.git` è un file, quindi `.git/info/exclude` lì non esiste; resta locale e non sporca il `.gitignore` tracciato). In testa al file annota **commit hash, macchina e device usati**: due misure sono confrontabili solo se sai su che codice e su che ferro sono state prese.
 
 Cosa misurare dipende dallo stack — i comandi concreti stanno nelle reference, leggi solo quella che ti serve:
 
@@ -67,7 +67,7 @@ Ogni giro è: **audit → classifica per costo misurato → applica → rimisura
 
 Manda in parallelo un gruppo di auditor read-only, ognuno su un'area disgiunta dell'inventario. Sono **read-only per costruzione**: gli auditor guardano e riferiscono, le modifiche le fai tu nel main loop. Un agente che misura e insieme corregge non ha nessun modo di accorgersi di aver peggiorato le cose, perché sta valutando il proprio lavoro.
 
-Routing: l'agente `explore` (plugin `core-agents`) per la ricerca larga, l'agente `verifier` dello stesso plugin quando un finding va rifiutato prima di agirci.
+Routing: l'agente `explore` (plugin `core-agents`) per la ricerca larga, l'agente `verifier` dello stesso plugin quando un finding va messo alla prova prima di agirci.
 
 Per il codice UI serve in più un auditor specializzato — se ne hai uno tarato sul tuo framework usalo, altrimenti scrivi il prompt tu. Su SwiftUI deve cercare queste cose e riferire con `file:line`: osservazione troppo larga di un modello (`@Observable`/`ObservableObject` osservato intero dove la view usa un campo solo), lavoro dentro `body` (formatter, sort, filter, date), decode e I/O sul main actor, isolamento `@MainActor` messo su lavoro pesante senza motivo, `Task` senza propagazione di `Task.isCancelled`, identità instabile in `ForEach` che ricrea le righe a ogni update, cache che non hanno una politica di svuotamento. Su un framework web l'elenco cambia, il criterio no: **cosa viene ricalcolato e quante volte**.
 
@@ -110,7 +110,7 @@ Chiudi con un report in `.perf/<slug>/REPORT.md`, e stampa la tabella nella risp
 
 | Metrica | Prima | Dopo | Δ | Come è stata misurata |
 |---|---|---|---|---|
-| Cold start (cache calda) | 15,2 s | 0,9 s | −94% | media di 5 run, iPhone via cavo |
+| Cold start | 15,2 s | 0,9 s | −94% | mediana di 5 run, iPhone via cavo |
 | Memoria da sospesa | 480 MB | 92 MB | −81% | Instruments, Allocations |
 | Bundle JS iniziale | 412 KB | 198 KB | −52% | build di produzione, gzip |
 | GPU sotto scroll | non misurato | non misurato | — | serve un device fisico via cavo |
