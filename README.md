@@ -38,7 +38,7 @@ Read the linked definitions for the full rules before using them. Instruction qu
 
 [marketplace.json](.claude-plugin/marketplace.json) registers the three plugins. Each directory under [plugins/](plugins/) contains its own `.claude-plugin/plugin.json`, agent definitions, skills or reference files.
 
-To change a plugin, edit its definition and keep its marketplace entry and plugin manifest consistent. Check that relative reference paths still resolve. This repository has no application build or automated test command.
+To change a plugin, edit its definition and keep its marketplace entry and plugin manifest consistent. Check that relative reference paths still resolve. There is no application to build. Run `ruby scripts/check.rb` and `claude plugin validate` before publishing a change; [AGENTS.md](AGENTS.md) has the details.
 
 ## Credits and license
 
