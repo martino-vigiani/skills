@@ -1,6 +1,6 @@
 {
   "name": "martino-vigiani",
-  "description": "Skill e subagent per Claude Code estratti da un repo di lavoro vero: performance misurata, verifica che puo' fallire, testing Swift, scrittura.",
+  "description": "Skill e subagent per Claude Code estratti da un repo di lavoro vero: performance misurata, verifica che puo' fallire, testing Swift.",
   "owner": {
     "name": "Martino Vigiani",
     "email": "martino@subralabs.com"
@@ -28,15 +28,6 @@
       "name": "swift-quality",
       "source": "./plugins/swift-quality",
       "description": "Testing Swift e reference SwiftUI: unit, regressione, XCUITest end-to-end, e le API nuove di iOS 27",
-      "version": "0.1.0",
-      "author": {
-        "name": "Martino Vigiani"
-      }
-    },
-    {
-      "name": "writing",
-      "source": "./plugins/writing",
-      "description": "humanize: riscrive un testo perche' suoni di una persona vera invece che di un modello, senza toccare i fatti",
       "version": "0.1.0",
       "author": {
         "name": "Martino Vigiani"
