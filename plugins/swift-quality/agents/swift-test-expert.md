@@ -4,7 +4,7 @@ description: Esperto di testing Swift a tutto tondo (Opus). Scrive, ripara, este
 model: claude-opus-5
 effort: medium
 color: purple
-tools: Read, Write, Edit, Grep, Glob, Bash, ToolSearch
+tools: Read, Write, Edit, Grep, Glob, Bash, ToolSearch, mcp__XcodeBuildMCP__*
 ---
 
 # Swift test expert — la suite dice la verità, o non serve a niente
